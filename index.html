@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAINEL EDITOR ODOUTORR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #05080c;
+            --bg-gradient: radial-gradient(circle at 50% 50%, #0d161f 0%, #05080c 100%);
+            --bg-secondary: rgba(17, 24, 35, 0.6);
+            --bg-card: rgba(27, 36, 49, 0.45);
+            --accent: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.25);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(45, 55, 72, 0.5);
+            --status-todo: #ef4444;
+            --status-progress: #3b82f6;
+            --status-done: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        header {
+            background-color: rgba(17, 24, 35, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-area i {
+            color: var(--accent);
+            font-size: 28px;
+            filter: drop-shadow(0 0 15px var(--accent));
+        }
+
+        .logo-area h1 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 40%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+        }
+
+        .monthly-tracker {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .tracker-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .tracker-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tracker-title i {
+            color: #5865F2;
+        }
+
+        .tracker-count {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .tracker-count span {
+            color: var(--accent);
+        }
+
+        .progress-bar-bg {
+            width: 120px;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        .tracker-alert {
+            font-size: 11px;
+            font-weight: 600;
+            color: #fbbf24;
+            display: none;
+            margin-top: 2px;
+        }
+
+        .tracker-controls {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .btn-tracker {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-tracker:hover {
+            background-color: rgba(16, 185, 129, 0.2);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-add-month {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-add-month:hover {
+            background-color: var(--accent);
+            color: #05080c;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+
+        main {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            align-items: flex-start;
+        }
+
+        .column {
+            background-color: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            flex: 1;
+            min-width: 320px;
+            max-width: 400px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 180px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .column:hover {
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .column.drag-over {
+            border-color: var(--accent);
+            background-color: rgba(17, 24, 35, 0.85);
+        }
+
+        .column-header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .column-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .column-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .todo { color: #f87171; }
+        .progress { color: #60a5fa; }
+        .done { color: #34d399; }
+
+        .todo .column-dot { background-color: var(--status-todo); color: var(--status-todo); }
+        .progress .column-dot { background-color: var(--status-progress); color: var(--status-progress); }
+        .done .column-dot { background-color: var(--status-done); color: var(--status-done); }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-count {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-add-card {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-add-card:hover {
+            background-color: var(--accent);
+            color: #05080c;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .card-list {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-y: auto;
+            flex: 1;
+            min-height: 200px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: grab;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(16, 185, 129, 0.1);
+        }
+
+        .card:active {
+            cursor: grabbing;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            letter-spacing: 0.3px;
+        }
+
+        .card-desc {
+            font-size: 13.5px;
+            color: #f59e0b;
+            background-color: rgba(245, 158, 11, 0.08);
+            border-left: 3px solid #f59e0b;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            font-style: italic;
+        }
+
+        .card-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .link-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-main);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.25s ease;
+        }
+
+        .link-badge:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .link-badge.drive i {
+            color: #ffc107;
+            filter: drop-shadow(0 0 5px rgba(255, 193, 7, 0.3));
+        }
+
+        .link-badge.archive-pack {
+            border-color: rgba(236, 72, 153, 0.2);
+            background-color: rgba(236, 72, 153, 0.05);
+        }
+
+        .link-badge.archive-pack:hover {
+            background-color: rgba(236, 72, 153, 0.15);
+            border-color: rgba(236, 72, 153, 0.4);
+        }
+
+        .link-badge.archive-pack i {
+            color: #ec4899;
+            filter: drop-shadow(0 0 5px rgba(236, 72, 153, 0.4));
+        }
+
+        .link-badge.final {
+            border-color: rgba(16, 185, 129, 0.2);
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+
+        .link-badge.final:hover {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        .link-badge.final i {
+            color: var(--accent);
+            filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.4));
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 12px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-action:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(3, 5, 8, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background-color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background-color: rgba(5, 8, 12, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 14px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+            background-color: rgba(5, 8, 12, 0.8);
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 35px;
+        }
+
+        .modal-right-buttons {
+            display: flex;
+            gap: 14px;
+        }
+
+        .btn-cancel {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-submit {
+            background-color: var(--accent);
+            color: #05080c;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #34d399;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-delete-modal {
+            background: none;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-delete-modal:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <i class="fa-solid fa-clapperboard"></i>
+            <h1>PAINEL EDITOR ODOUTORR</h1>
+        </div>
+
+        <div class="monthly-tracker">
+            <div class="tracker-info">
+                <div class="tracker-title">
+                    Saldo Acumulado <i class="fa-brands fa-discord" title="Notificações sincronizadas"></i>
+                </div>
+                <div class="tracker-count"><span id="tracker-current">0</span> / <span id="tracker-total">8</span> Reels</div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="tracker-bar"></div>
+                </div>
+                <div class="tracker-alert" id="tracker-alert-msg"></div>
+            </div>
+            <div class="tracker-controls">
+                <button class="btn-tracker" onclick="openSettingsModal()" title="Configurações">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+                <button class="btn-tracker" onclick="changeTrackerCount(-1)">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+                <button class="btn-tracker" onclick="changeTrackerCount(1)">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <button class="btn-add-month" onclick="addNewMonthQuota()">
+                    +8
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="column todo" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'todo')">
+            <div class="column-header">
+                <div class="column-title">
+                    <div class="column-dot"></div>
+                    A Fazer
+                </div>
+                <div class="header-actions">
+                    <span class="card-count" id="count-todo">0</span>
+                    <button class="btn-add-card" onclick="openModal('add')">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-list" id="list-todo"></div>
+        </div>
+
+        <div class="column progress" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'progress')">
+            <div class="column-header">
+                <div class="column-title">
+                    <div class="column-dot"></div>
+                    Em Edição
+                </div>
+                <span class="card-count" id="count-progress">0</span>
+            </div>
+            <div class="card-list" id="list-progress"></div>
+        </div>
+
+        <div class="column done" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'done')">
+            <div class="column-header">
+                <div class="column-title">
+                    <div class="column-dot"></div>
+                    Concluído
+                </div>
+                <span class="card-count" id="count-done">0</span>
+            </div>
+            <div class="card-list" id="list-done"></div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="video-modal">
+        <div class="modal">
+            <h2 class="modal-title" id="modal-title-text">Editar Vídeo</h2>
+            <form id="video-form" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" id="video-id">
+                <div class="form-group">
+                    <label for="video-name">Título do Vídeo</label>
+                    <input type="text" id="video-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="video-drive">Link (Drive)</label>
+                    <input type="url" id="video-drive" required>
+                </div>
+                <div class="form-group">
+                    <label for="video-desc">Instruções</label>
+                    <textarea id="video-desc" rows="4" required></textarea>
+                </div>
+                <div class="form-group" id="final-link-group">
+                    <label for="video-final">Link Finalizado</label>
+                    <input type="url" id="video-final">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-delete-modal" id="btn-delete-action" onclick="deleteVideo()">
+                        <i class="fa-solid fa-trash-can"></i> Excluir
+                    </button>
+                    <div class="modal-right-buttons">
+                        <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                        <button type="submit" class="btn-submit" id="btn-submit-text">Salvar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal">
+            <h2 class="modal-title">Configurações</h2>
+            
+            <div style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px; margin-bottom: 20px;">
+                <h3 style="font-size: 13px; color: var(--accent); margin-bottom: 15px;">Discord Webhook</h3>
+                <div class="form-group">
+                    <label for="sync-webhook-url">URL</label>
+                    <input type="password" id="sync-webhook-url">
+                </div>
+            </div>
+
+            <div>
+                <h3 style="font-size: 13px; color: var(--accent); margin-bottom: 15px;">Sincronização Drive</h3>
+                <div class="form-group">
+                    <label for="sync-folder-url">Link da Pasta</label>
+                    <input type="url" id="sync-folder-url">
+                </div>
+                <div class="form-group">
+                    <label for="sync-api-key">Chave da API</label>
+                    <input type="password" id="sync-api-key">
+                </div>
+            </div>
+
+            <div id="sync-status-msg" style="display: none; margin-bottom: 15px; font-size: 13px;"></div>
+            
+            <div class="modal-buttons">
+                <button type="button" class="btn-cancel" onclick="closeSettingsModal()">Fechar</button>
+                <div class="modal-right-buttons">
+                    <button type="button" class="btn-submit" style="background-color: transparent; border: 1px solid var(--border-color); color: var(--text-main);" onclick="saveSettings()">Salvar</button>
+                    <button type="button" class="btn-submit" id="btn-start-sync" onclick="startSync()">Sincronizar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDEejQS_JQMsd7D3-hXsC30UmYH1mJcHcw",
+            authDomain: "doc-editor-c5af8.firebaseapp.com",
+            projectId: "doc-editor-c5af8",
+            storageBucket: "doc-editor-c5af8.firebasestorage.app",
+            messagingSenderId: "340152893660",
+            appId: "1:340152893660:web:794918522fff617c34b419",
+            measurementId: "G-6G2W3C86XS"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let videos = [];
+        let dragId = null;
+        let trackerInfo = { count: 0, total: 8 };
+        let webhook = "";
+
+        if (!localStorage.getItem("tracker_count")) localStorage.setItem("tracker_count", "0");
+        if (!localStorage.getItem("tracker_total")) localStorage.setItem("tracker_total", "8");
+
+        function getWebhook() {
+            return webhook || localStorage.getItem("webhook_url") || "";
+        }
+
+        function cleanHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char] || char));
+        }
+
+        db.collection("settings").doc("drive_config").onSnapshot(doc => {
+            if (doc.exists) {
+                const data = doc.data();
+                webhook = data.webhook || "";
+                if (data.folder) { document.getElementById('sync-folder-url').value = data.folder; localStorage.setItem("drive_folder", data.folder); }
+                if (data.api) { document.getElementById('sync-api-key').value = data.api; localStorage.setItem("drive_api", data.api); }
+                if (data.webhook) { document.getElementById('sync-webhook-url').value = data.webhook; localStorage.setItem("webhook_url", data.webhook); }
+            } else {
+                if (localStorage.getItem("drive_folder")) document.getElementById('sync-folder-url').value = localStorage.getItem("drive_folder");
+                if (localStorage.getItem("drive_api")) document.getElementById('sync-api-key').value = localStorage.getItem("drive_api");
+                if (localStorage.getItem("webhook_url")) document.getElementById('sync-webhook-url').value = localStorage.getItem("webhook_url");
+            }
+        }, err => console.warn("Fallback local ativado.", err));
+
+        const trackerDb = db.collection("settings").doc("tracker");
+
+        trackerDb.onSnapshot(doc => {
+            if (doc.exists) {
+                const data = doc.data();
+                updateTracker(data.count || 0, data.total || 8);
+            } else {
+                trackerDb.set({ count: 0, total: 8 }).catch(() => {});
+                updateTracker(parseInt(localStorage.getItem("tracker_count")), parseInt(localStorage.getItem("tracker_total")));
+            }
+        });
+
+        function changeTrackerCount(num) {
+            const current = trackerInfo.count;
+            const total = trackerInfo.total;
+            const updated = Math.max(0, Math.min(total, current + num));
+
+            if (updated === current) return;
+
+            updateTracker(updated, total);
+            trackerDb.set({ count: updated, total }, { merge: true }).then(() => notifyDiscord(current, updated, total)).catch(() => {});
+        }
+
+        function addNewMonthQuota() {
+            if (confirm("Adicionar +8 vídeos na meta?")) {
+                const old = trackerInfo.total;
+                const updated = old + 8;
+                updateTracker(trackerInfo.count, updated);
+                trackerDb.set({ total: updated }, { merge: true }).then(() => notifyQuota(old, updated)).catch(() => {});
+            }
+        }
+
+        async function notifyDiscord(oldNum, newNum, max) {
+            const url = getWebhook();
+            if (!url) return;
+            const msg = {
+                username: "Painel de Edição",
+                embeds: [{
+                    title: newNum > oldNum ? "📈 +1 Vídeo" : "📉 -1 Vídeo",
+                    color: newNum > oldNum ? 65280 : 15548997,
+                    fields: [{ name: "Saldo", value: `${newNum} / ${max}` }]
+                }]
+            };
+            fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg) });
+        }
+
+        async function notifyQuota(oldNum, newNum) {
+            const url = getWebhook();
+            if (!url) return;
+            const msg = { username: "Painel de Edição", embeds: [{ title: "📅 Nova Cota Adicionada", color: 38912, fields: [{ name: "Total", value: `${newNum} Reels` }] }] };
+            fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg) });
+        }
+
+        function updateTracker(count, total) {
+            trackerInfo = { count, total };
+            document.getElementById('tracker-current').textContent = count;
+            document.getElementById('tracker-total').textContent = total;
+            document.getElementById('tracker-bar').style.width = Math.min((count / total) * 100, 100) + "%";
+            localStorage.setItem("tracker_count", count);
+            localStorage.setItem("tracker_total", total);
+        }
+
+        db.collection("videos").onSnapshot(snap => {
+            videos = [];
+            snap.forEach(doc => videos.push({ id: doc.id, ...doc.data() }));
+            videos.sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
+            loadCards();
+        });
+
+        function loadCards() {
+            ['todo', 'progress', 'done'].forEach(col => document.getElementById(`list-${col}`).innerHTML = '');
+            const counts = { todo: 0, progress: 0, done: 0 };
+
+            videos.forEach(vid => {
+                const status = vid.status || 'todo';
+                counts[status]++;
+                const date = vid.createdAt ? new Date(vid.createdAt).toLocaleDateString("pt-BR") : "N/A";
+                const isPack = cleanHtml(vid.title).toLowerCase().match(/\.(rar|zip|7z)$/);
+                
+                const card = `
+                    <div class="card" draggable="true" ondragstart="dragStart(event, '${vid.id}')">
+                        <h3 class="card-title">${cleanHtml(vid.title)}</h3>
+                        <p class="card-desc">${cleanHtml(vid.desc)}</p>
+                        <div class="card-links">
+                            <a href="${cleanHtml(vid.driveUrl)}" target="_blank" class="link-badge ${isPack ? 'archive-pack' : 'drive'}">
+                                <i class="${isPack ? 'fa-solid fa-file-zipper' : 'fa-brands fa-google-drive'}"></i> ${isPack ? 'Baixar Pacote' : 'Baixar Bruto'}
+                            </a>
+                            ${vid.finalUrl ? `<a href="${cleanHtml(vid.finalUrl)}" target="_blank" class="link-badge final"><i class="fa-solid fa-circle-check"></i> Pronto</a>` : ''}
+                        </div>
+                        <div class="card-footer">
+                            <span>Adicionado: ${date}</span>
+                            <div class="card-actions">
+                                <button class="btn-action" onclick="openModal('edit', '${vid.id}')"><i class="fa-solid fa-pen"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                document.getElementById(`list-${status}`).insertAdjacentHTML('beforeend', card);
+            });
+
+            document.getElementById('count-todo').textContent = counts.todo;
+            document.getElementById('count-progress').textContent = counts.progress;
+            document.getElementById('count-done').textContent = counts.done;
+        }
+
+        function dragStart(e, id) { dragId = id; }
+        function allowDrop(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+        function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+        function drop(e, status) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            if (dragId) { db.collection("videos").doc(dragId).update({ status }); dragId = null; }
+        }
+
+        function openModal(mode, id = null) {
+            document.getElementById('video-modal').classList.add('active');
+            if (mode === 'edit') {
+                const v = videos.find(x => x.id === id);
+                if (v) {
+                    document.getElementById('video-id').value = v.id;
+                    document.getElementById('video-name').value = v.title || '';
+                    document.getElementById('video-drive').value = v.driveUrl || '';
+                    document.getElementById('video-desc').value = v.desc || '';
+                    document.getElementById('video-final').value = v.finalUrl || '';
+                }
+                document.getElementById('final-link-group').style.display = 'block';
+                document.getElementById('btn-delete-action').style.display = 'inline-flex';
+            } else {
+                ['video-id', 'video-name', 'video-drive', 'video-desc', 'video-final'].forEach(f => document.getElementById(f).value = '');
+                document.getElementById('final-link-group').style.display = 'none';
+                document.getElementById('btn-delete-action').style.display = 'none';
+            }
+        }
+
+        function closeModal() { document.getElementById('video-modal').classList.remove('active'); }
+
+        function openSettingsModal() {
+            document.getElementById('settings-modal').classList.add('active');
+            document.getElementById('sync-webhook-url').value = getWebhook();
+        }
+
+        function closeSettingsModal() { document.getElementById('settings-modal').classList.remove('active'); }
+
+        function saveSettings() {
+            const webhookVal = document.getElementById('sync-webhook-url').value;
+            const folderVal = document.getElementById('sync-folder-url').value;
+            const apiVal = document.getElementById('sync-api-key').value;
+            
+            localStorage.setItem("webhook_url", webhookVal);
+            localStorage.setItem("drive_folder", folderVal);
+            localStorage.setItem("drive_api", apiVal);
+
+            db.collection("settings").doc("drive_config").set({ webhook: webhookVal, folder: folderVal, api: apiVal }, { merge: true })
+                .then(() => closeSettingsModal()).catch(() => closeSettingsModal());
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('video-id').value;
+            const data = {
+                title: document.getElementById('video-name').value,
+                driveUrl: document.getElementById('video-drive').value,
+                desc: document.getElementById('video-desc').value,
+                finalUrl: document.getElementById('video-final').value || null
+            };
+
+            if (id) {
+                db.collection("videos").doc(id).update(data).then(closeModal);
+            } else {
+                data.status = 'todo';
+                data.createdAt = new Date().toISOString();
+                db.collection("videos").add(data).then(closeModal);
+            }
+        }
+
+        function deleteVideo() {
+            const id = document.getElementById('video-id').value;
+            if (id && confirm("Deletar projeto?")) db.collection("videos").doc(id).delete().then(closeModal);
+        }
+
+        async function startSync() {
+            const folder = document.getElementById('sync-folder-url').value;
+            const api = document.getElementById('sync-api-key').value;
+            if (!folder || !api) return alert("Preencha link e chave da API.");
+            
+            const match = folder.match(/folders\/([a-zA-Z0-9-_]+)/);
+            if (!match) return alert("ID da pasta inválido.");
+
+            document.getElementById('sync-status-msg').style.display = 'block';
+            document.getElementById('sync-status-msg').textContent = "Sincronizando...";
+
+            try {
+                const res = await fetch(`https://www.googleapis.com/drive/v3/files?q='${match[1]}' in parents and trashed = false&fields=files(id,name,webViewLink,mimeType)&key=${api}`);
+                const data = await res.json();
+                
+                let count = 0;
+                (data.files || []).filter(f => f.mimeType !== 'application/vnd.google-apps.folder').forEach(async f => {
+                    if (!videos.some(v => (v.driveUrl || '').includes(f.id) || v.title === f.name)) {
+                        await db.collection("videos").add({ title: f.name, driveUrl: f.webViewLink || `https://drive.google.com/open?id=${f.id}`, desc: "Importado via Drive", finalUrl: null, status: 'todo', createdAt: new Date().toISOString() });
+                        count++;
+                    }
+                });
+                document.getElementById('sync-status-msg').textContent = `${count} novos arquivos.`;
+            } catch (err) {
+                document.getElementById('sync-status-msg').textContent = "Erro na sincronização.";
+            }
+        }
+    </script>
+</body>
+</html>
