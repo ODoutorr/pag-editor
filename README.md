@@ -29,12 +29,37 @@ O **Doc's Edit** é uma plataforma/dashboard desenvolvida para profissionalizar 
 
 <br />
 
+## 🔐 Acesso (login com Google)
+
+O painel é restrito à equipe. Só entra quem estiver na lista de e-mails permitidos — qualquer outra conta Google vê a tela de login e recebe "Acesso não autorizado".
+
+**1. Ativar o login com Google no Firebase:**
+1. Abra o [console do Firebase](https://console.firebase.google.com/) e entre no projeto do painel.
+2. Vá em **Authentication > Sign-in method** e ative o provedor **Google**.
+
+**2. Liberar alguém (Dout, editor ou moderador):**
+* Adicione o e-mail na constante `ALLOWED_EMAILS` no topo do script em `index.html`.
+* Adicione o mesmo e-mail na lista em `firestore.rules` e publique as regras novamente (abaixo).
+* Por enquanto a lista traz o e-mail de trabalho do Dout e dois marcadores (`editor@exemplo.com` e `moderador@exemplo.com`) — troque os marcadores pelos e-mails reais.
+
+## 📏 Regras do Firestore
+
+O arquivo `firestore.rules` deste repositório permite leitura e escrita **somente** para os e-mails da lista (`request.auth.token.email`).
+
+Para publicar:
+1. No console do Firebase, vá em **Firestore Database > Regras**.
+2. Cole o conteúdo do arquivo `firestore.rules` e clique em **Publicar**.
+
+Enquanto as regras não forem publicadas, o painel continua com as regras antigas do banco — publique-as para o login passar a valer.
+
 ## ⚙️ Funcionalidades
 
 - [x] Dashboard interativo para acompanhamento de status dos vídeos
 - [x] Integração em tempo real com banco de dados via Firebase
 - [x] Controle de metas mensais de entregas (Reels/Shorts)
 - [x] Publicado e hospedado diretamente via GitHub Pages
+- [x] Login com Google restrito aos e-mails da equipe
+- [x] Meta mensal compartilhada no Firestore (documento `settings/tracker`, campos `count`/`total`), igual para todos os navegadores
 
 <br />
 

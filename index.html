@@ -13,8 +13,8 @@
             --bg-gradient: radial-gradient(circle at 50% 50%, #0d161f 0%, #05080c 100%);
             --bg-secondary: rgba(17, 24, 35, 0.6);
             --bg-card: rgba(27, 36, 49, 0.45);
-            --accent: #10b981;
-            --accent-glow: rgba(16, 185, 129, 0.25);
+            --accent: #9146FF;
+            --accent-glow: rgba(145, 70, 255, 0.25);
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
             --border-color: rgba(45, 55, 72, 0.5);
@@ -70,7 +70,7 @@
             font-weight: 800;
             letter-spacing: 1px;
             text-transform: uppercase;
-            background: linear-gradient(135deg, #ffffff 40%, #10b981 100%);
+            background: linear-gradient(135deg, #ffffff 40%, #9146FF 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
@@ -165,14 +165,14 @@
         }
 
         .btn-tracker:hover {
-            background-color: rgba(16, 185, 129, 0.2);
+            background-color: rgba(145, 70, 255, 0.2);
             border-color: var(--accent);
             color: var(--accent);
         }
 
         .btn-add-month {
-            background-color: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
+            background-color: rgba(145, 70, 255, 0.1);
+            border: 1px solid rgba(145, 70, 255, 0.3);
             color: var(--accent);
             padding: 4px 10px;
             border-radius: 6px;
@@ -185,7 +185,7 @@
         .btn-add-month:hover {
             background-color: var(--accent);
             color: #05080c;
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 10px rgba(145, 70, 255, 0.3);
         }
 
         main {
@@ -272,8 +272,8 @@
         }
 
         .btn-add-card {
-            background-color: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
+            background-color: rgba(145, 70, 255, 0.1);
+            border: 1px solid rgba(145, 70, 255, 0.3);
             color: var(--accent);
             width: 28px;
             height: 28px;
@@ -289,7 +289,7 @@
         .btn-add-card:hover {
             background-color: var(--accent);
             color: #05080c;
-            box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 8px rgba(145, 70, 255, 0.3);
         }
 
         .card-list {
@@ -314,9 +314,9 @@
         }
 
         .card:hover {
-            border-color: rgba(16, 185, 129, 0.4);
+            border-color: rgba(145, 70, 255, 0.4);
             transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(16, 185, 129, 0.1);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(145, 70, 255, 0.1);
         }
 
         .card:active {
@@ -394,18 +394,18 @@
         }
 
         .link-badge.final {
-            border-color: rgba(16, 185, 129, 0.2);
-            background-color: rgba(16, 185, 129, 0.05);
+            border-color: rgba(145, 70, 255, 0.2);
+            background-color: rgba(145, 70, 255, 0.05);
         }
 
         .link-badge.final:hover {
-            background-color: rgba(16, 185, 129, 0.1);
-            border-color: rgba(16, 185, 129, 0.4);
+            background-color: rgba(145, 70, 255, 0.1);
+            border-color: rgba(145, 70, 255, 0.4);
         }
 
         .link-badge.final i {
             color: var(--accent);
-            filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.4));
+            filter: drop-shadow(0 0 5px rgba(145, 70, 255, 0.4));
         }
 
         .card-footer {
@@ -519,7 +519,7 @@
 
         .form-group input:focus, .form-group textarea:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+            box-shadow: 0 0 10px rgba(145, 70, 255, 0.15);
             background-color: rgba(5, 8, 12, 0.8);
         }
 
@@ -563,8 +563,8 @@
         }
 
         .btn-submit:hover {
-            background-color: #34d399;
-            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+            background-color: #a970ff;
+            box-shadow: 0 0 15px rgba(145, 70, 255, 0.3);
         }
 
         .btn-delete-modal {
@@ -582,11 +582,93 @@
             background-color: rgba(239, 68, 68, 0.1);
             border-color: #ef4444;
         }
+
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(145, 70, 255, 0.4);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .login-icon {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            filter: drop-shadow(0 0 15px var(--accent));
+        }
+
+        .login-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .login-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn-google {
+            background: #ffffff;
+            color: #05080c;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .btn-google:hover {
+            box-shadow: 0 0 15px rgba(145, 70, 255, 0.3);
+        }
+
+        .login-error {
+            color: #f87171;
+            min-height: 1.2em;
+            font-size: 13px;
+            margin-top: 16px;
+            margin-bottom: 0;
+        }
+
+        .user-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
     </style>
 </head>
 <body>
 
-    <header>
+    <div id="login-screen">
+        <div class="login-card">
+            <i class="fa-solid fa-clapperboard login-icon"></i>
+            <h2>Painel Editor ODoutorr</h2>
+            <p>Acesso restrito à equipe. Entre com a sua conta Google autorizada.</p>
+            <button id="btn-google-login" class="btn-google">Entrar com Google</button>
+            <p id="login-error" class="login-error"></p>
+        </div>
+    </div>
+
+    <header id="app-header" style="display:none">
         <div class="logo-area">
             <i class="fa-solid fa-clapperboard"></i>
             <h1>PAINEL EDITOR ODOUTORR</h1>
@@ -618,9 +700,13 @@
                 </button>
             </div>
         </div>
+        <div class="user-bar" id="user-bar" style="display:none">
+            <span id="user-email"></span>
+            <button class="btn-tracker" onclick="logout()" title="Sair"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
     </header>
 
-    <main>
+    <main id="app-main" style="display:none">
         <div class="column todo" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'todo')">
             <div class="column-header">
                 <div class="column-title">
@@ -732,6 +818,7 @@
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 
     <script>
         const firebaseConfig = {
@@ -747,13 +834,62 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
 
+        // E-mails com acesso ao painel. Edite esta lista para liberar ou
+        // remover alguém (Dout, editor e moderador). Mantenha igual à lista
+        // em firestore.rules.
+        const ALLOWED_EMAILS = [
+            "odoutorr17@gmail.com", // Dout — confirme se é a conta Google usada no login
+            "walysonmoreira9@gmail.com", // e-mail do editor
+            "moderador@exemplo.com" // TODO: e-mail do moderador
+        ];
+
+        const auth = firebase.auth();
+        const authProvider = new firebase.auth.GoogleAuthProvider();
+        let appStarted = false;
+
+        function showApp(user) {
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("app-header").style.display = "flex";
+            document.getElementById("app-main").style.display = "flex";
+            document.getElementById("user-bar").style.display = "flex";
+            document.getElementById("user-email").textContent = user.email;
+            startApp();
+        }
+
+        function showLogin(message) {
+            document.getElementById("login-screen").style.display = "flex";
+            document.getElementById("app-header").style.display = "none";
+            document.getElementById("app-main").style.display = "none";
+            document.getElementById("user-bar").style.display = "none";
+            if (message) document.getElementById("login-error").textContent = message;
+        }
+
+        function logout() { auth.signOut(); }
+
+        document.getElementById("btn-google-login").addEventListener("click", () => {
+            auth.signInWithPopup(authProvider).catch(err => {
+                document.getElementById("login-error").textContent = "Não foi possível entrar: " + err.message;
+            });
+        });
+
+        auth.onAuthStateChanged(user => {
+            if (user && ALLOWED_EMAILS.includes(user.email)) {
+                showApp(user);
+            } else {
+                if (user) {
+                    const email = user.email;
+                    auth.signOut();
+                    showLogin(`Acesso não autorizado para ${email}. Use uma conta da equipe.`);
+                } else {
+                    showLogin("");
+                }
+            }
+        });
+
         let videos = [];
         let dragId = null;
         let trackerInfo = { count: 0, total: 8 };
         let webhook = "";
-
-        if (!localStorage.getItem("tracker_count")) localStorage.setItem("tracker_count", "0");
-        if (!localStorage.getItem("tracker_total")) localStorage.setItem("tracker_total", "8");
 
         function getWebhook() {
             return webhook || localStorage.getItem("webhook_url") || "";
@@ -764,7 +900,10 @@
             return str.replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char] || char));
         }
 
-        db.collection("settings").doc("drive_config").onSnapshot(doc => {
+        function startApp() {
+            if (appStarted) return;
+            appStarted = true;
+            db.collection("settings").doc("drive_config").onSnapshot(doc => {
             if (doc.exists) {
                 const data = doc.data();
                 webhook = data.webhook || "";
@@ -786,7 +925,7 @@
                 updateTracker(data.count || 0, data.total || 8);
             } else {
                 trackerDb.set({ count: 0, total: 8 }).catch(() => {});
-                updateTracker(parseInt(localStorage.getItem("tracker_count")), parseInt(localStorage.getItem("tracker_total")));
+                updateTracker(0, 8);
             }
         });
 
@@ -836,8 +975,6 @@
             document.getElementById('tracker-current').textContent = count;
             document.getElementById('tracker-total').textContent = total;
             document.getElementById('tracker-bar').style.width = Math.min((count / total) * 100, 100) + "%";
-            localStorage.setItem("tracker_count", count);
-            localStorage.setItem("tracker_total", total);
         }
 
         db.collection("videos").onSnapshot(snap => {
@@ -846,6 +983,7 @@
             videos.sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
             loadCards();
         });
+        }
 
         function loadCards() {
             ['todo', 'progress', 'done'].forEach(col => document.getElementById(`list-${col}`).innerHTML = '');
