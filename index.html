@@ -10,7 +10,7 @@
     <style>
         :root {
             --bg-primary: #05080c;
-            --bg-gradient: radial-gradient(circle at 50% 50%, #0d161f 0%, #05080c 100%);
+            --bg-gradient: radial-gradient(ellipse 90% 45% at 50% -5%, rgba(145, 70, 255, 0.10) 0%, transparent 60%), radial-gradient(circle at 50% 50%, #0d161f 0%, #05080c 100%);
             --bg-secondary: #181e2c;
             --bg-card: #202839;
             --accent: #9146FF;
@@ -70,10 +70,8 @@
             font-weight: 800;
             letter-spacing: 1px;
             text-transform: uppercase;
-            background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 45%, #c084fc 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 14px rgba(145, 70, 255, 0.45));
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(145, 70, 255, 0.55);
         }
 
         .monthly-tracker {
@@ -195,6 +193,9 @@
             gap: 30px;
             overflow-x: auto;
             align-items: flex-start;
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
         }
 
         .column {
@@ -221,6 +222,10 @@
             border-color: var(--accent);
             background-color: #1d2536;
         }
+
+        .column.todo { border-top: 3px solid var(--status-todo); }
+        .column.progress { border-top: 3px solid var(--status-progress); }
+        .column.done { border-top: 3px solid var(--status-done); }
 
         .column-header {
             padding: 24px;
@@ -695,8 +700,8 @@
                 <button class="btn-tracker" onclick="changeTrackerCount(1)">
                     <i class="fa-solid fa-plus"></i>
                 </button>
-                <button class="btn-add-month" onclick="addNewMonthQuota()">
-                    +8
+                <button class="btn-add-month" onclick="addNewMonthQuota()" title="Adicionar 8 à meta mensal">
+                    +8 meta
                 </button>
             </div>
         </div>
@@ -901,6 +906,7 @@
         let videos = [];
         let dragId = null;
         let trackerInfo = { count: 0, total: 8 };
+        const trackerDb = db.collection("settings").doc("tracker");
         let webhook = "";
 
         function getWebhook() {
@@ -929,8 +935,6 @@
             }
         }, err => console.warn("Fallback local ativado.", err));
 
-        const trackerDb = db.collection("settings").doc("tracker");
-
         trackerDb.onSnapshot(doc => {
             if (doc.exists) {
                 const data = doc.data();
@@ -940,6 +944,14 @@
                 updateTracker(0, 8);
             }
         });
+
+        db.collection("videos").onSnapshot(snap => {
+            videos = [];
+            snap.forEach(doc => videos.push({ id: doc.id, ...doc.data() }));
+            videos.sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
+            loadCards();
+        });
+        }
 
         function changeTrackerCount(num) {
             const current = trackerInfo.count;
@@ -987,14 +999,6 @@
             document.getElementById('tracker-current').textContent = count;
             document.getElementById('tracker-total').textContent = total;
             document.getElementById('tracker-bar').style.width = Math.min((count / total) * 100, 100) + "%";
-        }
-
-        db.collection("videos").onSnapshot(snap => {
-            videos = [];
-            snap.forEach(doc => videos.push({ id: doc.id, ...doc.data() }));
-            videos.sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
-            loadCards();
-        });
         }
 
         function loadCards() {
