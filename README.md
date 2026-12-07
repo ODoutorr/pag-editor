@@ -37,14 +37,14 @@ O painel é restrito à equipe. Só entra quem estiver na lista de e-mails permi
 1. Abra o [console do Firebase](https://console.firebase.google.com/) e entre no projeto do painel.
 2. Vá em **Authentication > Sign-in method** e ative o provedor **Google**.
 
-**2. Liberar alguém (Dout, editor ou moderador):**
+**2. Liberar alguém (editor ou moderador):**
 * Adicione o e-mail na constante `ALLOWED_EMAILS` no topo do script em `index.html`.
 * Adicione o mesmo e-mail na lista em `firestore.rules` e publique as regras novamente (abaixo).
-* Por enquanto a lista traz o e-mail de trabalho do Dout e dois marcadores (`editor@exemplo.com` e `moderador@exemplo.com`) — troque os marcadores pelos e-mails reais.
+* Por enquanto a lista traz o e-mail de trabalho principal e dois marcadores (`editor@exemplo.com` e `moderador@exemplo.com`) — troque os marcadores pelos e-mails reais.
 
-## 📏 Regras do Firestore
+## 📏 Regras do Firebase
 
-O arquivo `firestore.rules` deste repositório permite leitura e escrita **somente** para os e-mails da lista (`request.auth.token.email`).
+As regras do Firebase deste repositório (arquivo `firestore.rules`) permitem leitura e escrita **somente** para os e-mails da lista (`request.auth.token.email`).
 
 Para publicar:
 1. No console do Firebase, vá em **Firestore Database > Regras**.
@@ -59,7 +59,7 @@ Enquanto as regras não forem publicadas, o painel continua com as regras antiga
 - [x] Controle de metas mensais de entregas (Reels/Shorts)
 - [x] Publicado e hospedado diretamente via GitHub Pages
 - [x] Login com Google restrito aos e-mails da equipe
-- [x] Meta mensal compartilhada no Firestore (documento `settings/tracker`, campos `count`/`total`), igual para todos os navegadores
+- [x] Meta mensal compartilhada no Firebase (documento `settings/tracker`, campos `count`/`total`), igual para todos os navegadores
 
 <br />
 
