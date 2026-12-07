@@ -202,10 +202,10 @@
             flex: 1;
             padding: 40px;
             display: flex;
-            gap: 30px;
+            gap: 40px;
             overflow-x: auto;
             align-items: flex-start;
-            max-width: 1300px;
+            max-width: 1600px;
             margin: 0 auto;
             width: 100%;
         }
@@ -215,9 +215,8 @@
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             flex: 1;
-            min-height: calc(100vh - 140px);
             min-width: 320px;
-            max-width: 400px;
+            max-width: 480px;
             border-radius: 16px;
             border: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
@@ -235,9 +234,9 @@
             background-color: #1d2536;
         }
 
-        .column.todo { border-top: 3px solid var(--status-todo); }
-        .column.progress { border-top: 3px solid var(--status-progress); }
-        .column.done { border-top: 3px solid var(--status-done); }
+        .column.todo { border-top: 3px solid var(--status-todo); border-bottom: 3px solid var(--status-todo); }
+        .column.progress { border-top: 3px solid var(--status-progress); border-bottom: 3px solid var(--status-progress); }
+        .column.done { border-top: 3px solid var(--status-done); border-bottom: 3px solid var(--status-done); }
 
         .column-header {
             padding: 24px;
